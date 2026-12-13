@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Где тестировать фичи · Roistat</title>
+  <meta name="description" content="Тестовые проекты, рабочие интеграции и аккаунты Roistat.">
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.55 system-ui, sans-serif;
+      --ink: #172343;
+      --muted: #4b5a72;
+      --accent: #3930ae;
+      --line: #dce2f0;
+      --paper: #fff;
+      --background: #f3f5fc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+    body { margin: 0; color: var(--ink); background: var(--background); }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .14em; }
+    :focus-visible { outline: 3px solid #6154e0; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+    .top { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; flex-wrap: wrap; padding-block: 1rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; font-weight: 750; }
+    .mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .55rem; background: var(--accent); color: white; }
+    nav { display: flex; gap: .65rem 1.25rem; flex-wrap: wrap; }
+    nav a { font-size: .9375rem; font-weight: 650; }
+    .hero { display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; gap: 1.5rem 3rem; padding: clamp(1.5rem, 5vw, 3.75rem); margin-block: 2rem 2.5rem; border-radius: 1.4rem; background: linear-gradient(120deg, #211c5c, #3e3095); color: #fff; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(2.15rem, 4.5vw, 3.5rem); line-height: 1.07; letter-spacing: -.042em; max-width: 13ch; }
+    .hero p { color: #eeeaff; margin-top: .9rem; }
+    .search label { display: block; font-size: .9375rem; font-weight: 650; margin-bottom: .45rem; }
+    .search input { width: 100%; padding: .8rem 1rem; border: 1px solid #c6bdf8; border-radius: .65rem; background: white; color: var(--ink); font: inherit; }
+    .search input::placeholder { color: var(--muted); }
+    .layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; padding-bottom: 3rem; }
+    .layout > section:first-child[hidden] + section { grid-column: 1 / -1; max-width: 36rem; }
+    .layout:has(> section:last-child[hidden]) { grid-template-columns: 1fr; }
+    h2 { font-size: 1.55rem; letter-spacing: -.02em; margin-bottom: .8rem; }
+    article, .empty { background: var(--paper); border: 1px solid var(--line); border-radius: .95rem; }
+    article + article { margin-top: .85rem; }
+    article { overflow: hidden; }
+    .card-head, .account { padding: 1rem 1.2rem; }
+    .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; background: #f9f9ff; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.075rem; line-height: 1.35; }
+    .card-head a, .account a { font-weight: 650; }
+    .group { padding: .75rem 1.2rem; }
+    .group + .group { border-top: 1px solid var(--line); }
+    h4 { margin: .2rem 0 .45rem; font-size: .9rem; color: var(--accent); }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: .2rem .8rem; padding: .55rem 0; }
+    li + li { border-top: 1px solid #eceff6; }
+    li strong { font-weight: 650; }
+    li p, .account p { color: var(--muted); }
+    .qa { display: inline-block; margin-bottom: .23rem; border-radius: .35rem; padding: .04rem .42rem; background: #fff0cc; color: #724300; font-size: .875rem; font-weight: 700; }
+    .account p { margin-block: .4rem .65rem; }
+    .contact { white-space: nowrap; }
+    .empty { margin-bottom: 1rem; padding: 1rem 1.2rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 820px) {
+      .hero, .layout { grid-template-columns: 1fr; }
+      .hero { align-items: start; gap: 1.25rem; }
+    }
+    @media (max-width: 530px) {
+      .wrap { width: calc(100% - 1.5rem); }
+      li { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand"><span class="mark" aria-hidden="true">R</span>Roistat · Справочник команды</div>
+      <nav aria-label="Разделы справочника">
+        <a href="#projects" data-section-link>Проекты</a>
+        <a href="#accounts" data-section-link>Аккаунты</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Где тестировать фичи</h1>
+        <p>Тестовые проекты, рабочие интеграции и доступы к аккаунтам Roistat.</p>
+      </div>
+      <div class="search" id="search-controls" hidden>
+        <label for="search">Поиск по справочнику</label>
+        <input id="search" type="search" placeholder="Например, Радар, AmoCRM или World" autocomplete="off">
+      </div>
+    </section>
+    <p id="search-status" class="sr-only" role="status"></p>
+    <p id="empty" class="empty" hidden>Ничего не найдено. Попробуйте другое название или номер проекта.</p>
+    <div class="layout">
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Тестовые проекты</h2>
+        <article class="project">
+          <div class="card-head">
+            <h3>Проект 208347</h3>
+            <a href="https://cloud.roistat.com/projects/208347/" aria-label="Открыть проект 208347">Открыть проект</a>
+          </div>
+          <div class="group">
+            <h4>Фичи</h4>
+            <ul>
+              <li><strong>Коллтрекинг</strong><p>Есть приобретённые номера.</p></li>
+              <li><strong>Емейлтрекинг</strong><p>Настроено несколько сценариев с ящиками Gmail и Яндекса.</p></li>
+              <li><strong>Онлайн-чат</strong><p>Подключено несколько интеграций. У операторов разные роли.</p></li>
+              <li><strong>Медиаплан ПРО</strong></li>
+              <li><strong>Радар</strong><p>Есть готовые сценарии. Можно создать свой.</p></li>
+              <li><strong>События</strong></li>
+              <li><strong>Ловец лидов</strong><p>Есть готовые сценарии. Можно создать свой.</p></li>
+              <li><strong>SMS-таргетинг</strong><p><span class="qa">Согласовать с QA</span><br>Запуск рассылки приводит к списанию средств.</p></li>
+              <li><strong>Оптимизатор рекламы</strong><p>Настроено несколько счётчиков VK Рекламы и Яндекс Директа.</p></li>
+              <li><strong>SEO-аудит</strong></li>
+              <li><strong>Автоматизация маркетинга</strong></li>
+              <li><strong>Речевая аналитика</strong><p><span class="qa">Согласовать с QA</span><br>Перед расшифровкой звонков.</p></li>
+              <li><strong>Виртуальная АТС</strong><p>Только входящие звонки.</p></li>
+              <li><strong>Аналитика чатов</strong><p><span class="qa">Согласовать с QA</span><br>Перед оплатой чатов.</p></li>
+              <li><strong>Виртуальный РОП</strong><p><span class="qa">Обратиться к QA</span><br>QA включает фичу. После включения средства списываются ежедневно.</p></li>
+            </ul>
+          </div>
+          <div class="group">
+            <h4>Рабочие интеграции</h4>
+            <ul>
+              <li><strong>Авито</strong><p>Работает только создание лидов через вебхуки.</p></li>
+              <li><strong>Битрикс24</strong><p>Подключена корпоративная учётная запись Roistat.</p></li>
+              <li><strong>Яндекс Метрика</strong><p>Подключено несколько счётчиков.</p></li>
+              <li><strong>Max BOT</strong><p>Подключена корпоративная учётная запись Roistat.</p></li>
+            </ul>
+          </div>
+        </article>
+        <article class="project">
+          <div class="card-head">
+            <h3>Проект 255047</h3>
+            <a href="https://cloud.roistat.com/projects/255047" aria-label="Открыть проект 255047">Открыть проект</a>
+          </div>
+          <div class="group">
+            <h4>Рабочая интеграция</h4>
+            <ul><li><strong>AmoCRM</strong><p>Подключена корпоративная AmoCRM.</p></li></ul>
+          </div>
+        </article>
+        <article class="project">
+          <div class="card-head">
+            <h3>Проект 212736</h3>
+            <a href="https://cloud.roistat.com/projects/212736" aria-label="Открыть проект 212736">Открыть проект</a>
+          </div>
+          <div class="group">
+            <ul><li><strong>Управление заявками без CRM</strong></li></ul>
+          </div>
+        </article>
+        <article class="project">
+          <div class="card-head">
+            <h3>Проект 221961</h3>
+            <a href="https://cloud.roistat.com/projects/221961/" aria-label="Открыть проект 221961">Открыть проект</a>
+          </div>
+          <div class="group">
+            <ul><li><strong>Интеграция по API</strong><p>В аналитике сгенерировано 100 тысяч заявок.</p></li></ul>
+          </div>
+        </article>
+      </section>
+      <section id="accounts" aria-labelledby="accounts-title">
+        <h2 id="accounts-title">Аккаунты и доступы</h2>
+        <article class="account">
+          <h3>Зона World</h3>
+          <p>Доступ можно запросить у <strong class="contact">@chibrikin.a</strong>.</p>
+          <a href="https://cloud.roistat.com/crm/account_item.php?account_id=753288">Открыть аккаунт World</a>
+        </article>
+        <article class="account">
+          <h3>Агентский тариф</h3>
+          <p>Доступ можно запросить у <strong class="contact">@chibrikin.a</strong>.</p>
+          <a href="https://cloud.roistat.com/crm/account_item.php?account_id=638468">Открыть агентский аккаунт</a>
+        </article>
+      </section>
+    </div>
+  </main>
+  <script>
+    const search = document.querySelector('#search');
+    const projectsSection = document.querySelector('#projects');
+    const accountsSection = document.querySelector('#accounts');
+    const status = document.querySelector('#search-status');
+    const empty = document.querySelector('#empty');
+
+    function normalize(value) {
+      return value.toLocaleLowerCase('ru').replaceAll('ё', 'е')
+        .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    }
+
+    function matches(terms, ...parts) {
+      const value = normalize(parts.join(' '));
+      return terms.every(term => value.includes(term));
+    }
+
+    function updateResults() {
+      const terms = normalize(search.value).split(' ').filter(Boolean);
+      let total = 0;
+      let visibleProjects = 0;
+      let visibleAccounts = 0;
+
+      for (const project of projectsSection.querySelectorAll('.project')) {
+        const title = project.querySelector('h3').textContent;
+        const groups = project.querySelectorAll('.group');
+
+        for (const group of groups) {
+          const label = group.querySelector('h4')?.textContent ?? '';
+          const rows = [...group.querySelectorAll('li')];
+          for (const row of rows) {
+            row.hidden = !matches(terms, title, label, row.textContent);
+            total += Number(!row.hidden);
+          }
+          group.hidden = rows.every(row => row.hidden);
+        }
+
+        project.hidden = [...groups].every(group => group.hidden);
+        visibleProjects += Number(!project.hidden);
+      }
+
+      for (const account of accountsSection.querySelectorAll('.account')) {
+        const accountUrl = new URL(account.querySelector('a').href);
+        const accountId = accountUrl.searchParams.get('account_id');
+        account.hidden = !matches(terms, account.textContent, accountId);
+        visibleAccounts += Number(!account.hidden);
+      }
+
+      projectsSection.hidden = visibleProjects === 0;
+      accountsSection.hidden = visibleAccounts === 0;
+      total += visibleAccounts;
+      empty.hidden = total !== 0;
+      status.textContent = terms.length ? (total ? `Найдено записей: ${total}` : empty.textContent) : '';
+    }
+
+    search.addEventListener('input', updateResults);
+    for (const link of document.querySelectorAll('[data-section-link]')) {
+      link.addEventListener('click', () => {
+        if (document.querySelector(link.hash).hidden) {
+          search.value = '';
+          updateResults();
+        }
+      });
+    }
+    document.querySelector('#search-controls').hidden = false;
+  </script>
+</body>
+</html>
