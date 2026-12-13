@@ -34,6 +34,8 @@
     h1, h2, h3, p { margin: 0; }
     h1 { font-size: clamp(2.15rem, 4.5vw, 3.5rem); line-height: 1.07; letter-spacing: -.042em; max-width: 13ch; }
     .hero p { color: #eeeaff; margin-top: .9rem; }
+    .notice { margin-top: 1.5rem; padding: 1rem 1.2rem; border: 1px solid #e8c477; border-left: .3rem solid #a56300; border-radius: .75rem; background: #fff7e2; color: #523100; }
+    .notice p + p { margin-top: .35rem; }
     .search label { display: block; font-size: .9375rem; font-weight: 650; margin-bottom: .45rem; }
     .search input { width: 100%; padding: .8rem 1rem; border: 1px solid #c6bdf8; border-radius: .65rem; background: white; color: var(--ink); font: inherit; }
     .search input::placeholder { color: var(--muted); }
@@ -82,6 +84,11 @@
     </div>
   </header>
   <main class="wrap">
+    <aside class="notice" aria-label="Правила работы с интеграциями и доступы">
+      <p><strong>Важно:</strong> действия с интеграциями (выключение, удаление, изменение данных) производить только по согласованию с QA.</p>
+      <p>Доступ к проекту <strong>208347</strong> можно запросить у <strong class="contact">@alekseeva.li</strong> или <strong class="contact">@chibrikin.a</strong>.</p>
+      <p>Доступ к остальным проектам можно запросить у <strong class="contact">@chibrikin.a</strong>.</p>
+    </aside>
     <section class="hero" aria-labelledby="title">
       <div>
         <h1 id="title">Где тестировать фичи</h1>
