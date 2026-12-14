@@ -40,8 +40,9 @@
     .search input { width: 100%; padding: .8rem 1rem; border: 1px solid #c6bdf8; border-radius: .65rem; background: white; color: var(--ink); font: inherit; }
     .search input::placeholder { color: var(--muted); }
     .layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; padding-bottom: 3rem; }
-    .layout > section:first-child[hidden] + section { grid-column: 1 / -1; max-width: 36rem; }
-    .layout:has(> section:last-child[hidden]) { grid-template-columns: 1fr; }
+    .layout > section[hidden] + .sidebar { grid-column: 1 / -1; max-width: 36rem; }
+    .layout:has(> .sidebar[hidden]) { grid-template-columns: 1fr; }
+    .sidebar > section:not([hidden]) + section { margin-top: 1.5rem; }
     h2 { font-size: 1.55rem; letter-spacing: -.02em; margin-bottom: .8rem; }
     article, .empty { background: var(--paper); border: 1px solid var(--line); border-radius: .95rem; }
     article + article { margin-top: .85rem; }
@@ -80,6 +81,7 @@
       <nav aria-label="Разделы справочника">
         <a href="#projects" data-section-link>Проекты</a>
         <a href="#accounts" data-section-link>Аккаунты</a>
+        <a href="#sites" data-section-link>Сайты</a>
       </nav>
     </div>
   </header>
@@ -87,12 +89,13 @@
     <aside class="notice" aria-label="Правила работы с интеграциями и доступы">
       <p><strong>Важно:</strong> действия с интеграциями (выключение, удаление, изменение данных) производить только по согласованию с QA.</p>
       <p>Доступ к проекту <strong>208347</strong> можно запросить у <strong class="contact">@alekseeva.li</strong> или <strong class="contact">@chibrikin.a</strong>.</p>
+      <p>Доступ к проекту <strong>258100</strong> можно запросить у <strong class="contact">@alekseeva.li</strong>.</p>
       <p>Доступ к остальным проектам можно запросить у <strong class="contact">@chibrikin.a</strong>.</p>
     </aside>
     <section class="hero" aria-labelledby="title">
       <div>
         <h1 id="title">Где тестировать фичи</h1>
-        <p>Тестовые проекты, рабочие интеграции и доступы к аккаунтам Roistat.</p>
+        <p>Тестовые проекты, рабочие интеграции, сайты и доступы к аккаунтам Roistat.</p>
       </div>
       <div class="search" id="search-controls" hidden>
         <label for="search">Поиск по справочнику</label>
@@ -134,7 +137,7 @@
             <h4>Рабочие интеграции</h4>
             <ul>
               <li><strong>Авито</strong><p>Работает только создание лидов через вебхуки.</p></li>
-              <li><strong>Битрикс24</strong><p>Подключена корпоративная учётная запись Roistat.</p></li>
+              <li><strong>Битрикс24 (Л+С)</strong><p>Подключена корпоративная учётная запись Roistat.</p></li>
               <li><strong>Яндекс Метрика</strong><p>Подключено несколько счётчиков.</p></li>
               <li><strong>Max BOT</strong><p>Подключена корпоративная учётная запись Roistat.</p></li>
             </ul>
@@ -177,26 +180,48 @@
             <ul><li><strong>Своя CRM</strong><p>Создание сделок и выгрузка в аналитику Roistat.</p></li></ul>
           </div>
         </article>
-      </section>
-      <section id="accounts" aria-labelledby="accounts-title">
-        <h2 id="accounts-title">Аккаунты и доступы</h2>
-        <article class="account">
-          <h3>Зона World</h3>
-          <p>Доступ можно запросить у <strong class="contact">@chibrikin.a</strong>.</p>
-          <a href="https://cloud.roistat.com/crm/account_item.php?account_id=753288">Открыть аккаунт World</a>
-        </article>
-        <article class="account">
-          <h3>Агентский тариф</h3>
-          <p>Доступ можно запросить у <strong class="contact">@chibrikin.a</strong>.</p>
-          <a href="https://cloud.roistat.com/crm/account_item.php?account_id=638468">Открыть агентский аккаунт</a>
+        <article class="project">
+          <div class="card-head">
+            <h3>Проект 258100</h3>
+            <a href="https://cloud.roistat.com/projects/258100" aria-label="Открыть проект 258100">Открыть проект</a>
+          </div>
+          <div class="group">
+            <h4>Рабочая интеграция</h4>
+            <ul><li><strong>Битрикс24</strong></li></ul>
+          </div>
         </article>
       </section>
+      <div class="sidebar">
+        <section id="accounts" aria-labelledby="accounts-title">
+          <h2 id="accounts-title">Аккаунты и доступы</h2>
+          <article class="account">
+            <h3>Зона World</h3>
+            <p>Доступ можно запросить у <strong class="contact">@chibrikin.a</strong>.</p>
+            <a href="https://cloud.roistat.com/crm/account_item.php?account_id=753288">Открыть аккаунт World</a>
+          </article>
+          <article class="account">
+            <h3>Агентский тариф</h3>
+            <p>Доступ можно запросить у <strong class="contact">@chibrikin.a</strong>.</p>
+            <a href="https://cloud.roistat.com/crm/account_item.php?account_id=638468">Открыть агентский аккаунт</a>
+          </article>
+        </section>
+        <section id="sites" aria-labelledby="sites-title">
+          <h2 id="sites-title">Сайты</h2>
+          <article class="account">
+            <h3>SUSHI</h3>
+            <p>Подключён счётчик Roistat проекта 208347 и установлен счётчик Яндекс Метрики.</p>
+            <a href="https://lidia932.github.io/SUSHI/">Открыть сайт SUSHI</a>
+          </article>
+        </section>
+      </div>
     </div>
   </main>
   <script>
     const search = document.querySelector('#search');
     const projectsSection = document.querySelector('#projects');
     const accountsSection = document.querySelector('#accounts');
+    const sitesSection = document.querySelector('#sites');
+    const sidebar = document.querySelector('.sidebar');
     const status = document.querySelector('#search-status');
     const empty = document.querySelector('#empty');
 
@@ -214,7 +239,6 @@
       const terms = normalize(search.value).split(' ').filter(Boolean);
       let total = 0;
       let visibleProjects = 0;
-      let visibleAccounts = 0;
 
       for (const project of projectsSection.querySelectorAll('.project')) {
         const title = project.querySelector('h3').textContent;
@@ -234,16 +258,20 @@
         visibleProjects += Number(!project.hidden);
       }
 
-      for (const account of accountsSection.querySelectorAll('.account')) {
-        const accountUrl = new URL(account.querySelector('a').href);
-        const accountId = accountUrl.searchParams.get('account_id');
-        account.hidden = !matches(terms, account.textContent, accountId);
-        visibleAccounts += Number(!account.hidden);
+      for (const section of [accountsSection, sitesSection]) {
+        let visibleCards = 0;
+        for (const card of section.querySelectorAll('article')) {
+          const cardUrl = new URL(card.querySelector('a').href);
+          const accountId = cardUrl.searchParams.get('account_id');
+          card.hidden = !matches(terms, card.textContent, accountId);
+          visibleCards += Number(!card.hidden);
+        }
+        section.hidden = visibleCards === 0;
+        total += visibleCards;
       }
 
       projectsSection.hidden = visibleProjects === 0;
-      accountsSection.hidden = visibleAccounts === 0;
-      total += visibleAccounts;
+      sidebar.hidden = accountsSection.hidden && sitesSection.hidden;
       empty.hidden = total !== 0;
       status.textContent = terms.length ? (total ? `Найдено записей: ${total}` : empty.textContent) : '';
     }
