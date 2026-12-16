@@ -30,6 +30,7 @@
 
         function handler() {
             function init() {
+                window.roistat.registerOnVisitProcessedCallback(appendMessageToLinks);
                 appendMessageToLinks();
 
                 var delays = [1000, 5000, 15000];
@@ -55,12 +56,16 @@
             }
 
             function appendMessageToLinks() {
+                var visit = window.roistat.getVisit();
+                if (!visit) {
+                    return;
+                }
                 var botName = document.querySelector('.js-max-bot-container').textContent;
                 var linkElements = document.querySelectorAll('[href*="//max.ru/' + botName + '"]');
                 for (var elementKey in linkElements) {
                     if (linkElements.hasOwnProperty(elementKey)) {
                         var element = linkElements[elementKey];
-                        element.href = replaceQueryParam(element.href, 'start', 'roistat_' + window.roistat.getVisit());
+                        element.href = replaceQueryParam(element.href, 'start', 'roistat_' + visit);
                     }
                 }
             }
@@ -73,7 +78,7 @@
     })();
 </script>
 <!-- END MAX BOT INTEGRATION WITH ROISTAT -->
-<main><section><small>ROISTAT · 208347 / MAX BOT · СТАРАЯ ВЕРСИЯ</small><h1>Проверка передачи визита</h1>
+<main><section><small>ROISTAT · 208347 / MAX BOT · ОБНОВЛЁННАЯ ВЕРСИЯ</small><h1>Проверка передачи визита</h1>
 <a id="bot" href="https://max.ru/id7709973919_bot?start=site" target="_blank" rel="noopener noreferrer">Написать в MAX ↗</a>
 <p>Текущий адрес</p><code id="url"></code><p>Визит счётчика</p><code id="visit">Ожидание…</code><b id="warn"></b></section>
 <section><h2>Журнал изменений</h2><ul id="log"></ul><p>Время от начала загрузки. Для нового визита откройте страницу в новом сеансе инкогнито.</p></section></main>
