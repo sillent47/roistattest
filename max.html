@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>MAX Bot · Roistat 208347</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#192945;font:16px/1.5 system-ui}main{max-width:780px;margin:6vh auto;padding:24px}section{background:white;border:1px solid #dfe6f0;border-radius:20px;padding:clamp(16px,4vw,36px);margin-bottom:18px}small{color:#486080;font-weight:650;letter-spacing:.06em}h1{font-size:clamp(26px,5vw,36px);margin:10px 0 24px}h2{font-size:19px;margin:0 0 14px}a{display:inline-block;background:#314ae0;color:white;padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:bold}a:hover{background:#263cc0}code,li{display:block;overflow-wrap:anywhere;font:14px/1.6 monospace;padding:10px 0}li{border-top:1px solid #e6ecf5}ul{padding:0;margin:0}b{color:#ae2936}p{color:#486080;margin-bottom:4px}</style></head>
+<body>
+<!-- Roistat Counter Start -->
+<script>
+(function(w, d, s, h, id) {
+    w.roistatProjectId = id; w.roistatHost = h; w.roistatPage = d.location.href; w.roistatReferrer = d.referrer;
+    var p = d.location.protocol == "https:" ? "https://" : "http://";
+    var u = /^.*roistat_visit=[^;]+(.*)?$/.test(d.cookie) ? "/dist/module.js" : "/api/site/1.0/"+id+"/init?referrer="+encodeURIComponent(d.location.href);
+    var js = d.createElement(s); js.charset="UTF-8"; js.async = 1; js.src = p+h+u; var js2 = d.getElementsByTagName(s)[0]; js2.parentNode.insertBefore(js, js2);
+})(window, document, 'script', 'cloud.roistat.com', 'd5e920396b192a0b9ca83094f0fc2868');
+</script>
+<!-- Roistat Counter End -->
+<!-- BEGIN MAX BOT INTEGRATION WITH ROISTAT -->
+<div class="js-max-bot-container" style="display:none;">id7709973919_bot</div>
+<script>
+    (function() {
+        if (window.roistat !== undefined) {
+            handler();
+        } else {
+            var pastCallback = typeof window.onRoistatAllModulesLoaded === "function" ? window.onRoistatAllModulesLoaded : null;
+            window.onRoistatAllModulesLoaded = function () {
+                if (pastCallback !== null) {
+                    pastCallback();
+                }
+                handler();
+            };
+        }
+
+        function handler() {
+            function init() {
+                appendMessageToLinks();
+
+                var delays = [1000, 5000, 15000];
+                setTimeout(function func(i) {
+                    if (i === undefined) {
+                        i = 0;
+                    }
+                    appendMessageToLinks();
+                    i++;
+                    if (typeof delays[i] !== 'undefined') {
+                        setTimeout(func, delays[i], i);
+                    }
+                }, delays[0]);
+            }
+
+            function replaceQueryParam(url, param, value) {
+                var explodedUrl = url.split('?');
+                var baseUrl = explodedUrl[0] || '';
+                var query = '?' + (explodedUrl[1] || '');
+                var regex = new RegExp("([?;&])" + param + "[^&;]*[;&]?");
+                var queryWithoutParameter = query.replace(regex, "$1").replace(/&$/, '');
+                return baseUrl + (queryWithoutParameter.length > 2 ? queryWithoutParameter  + '&' : '?') + (value ? param + "=" + value : '');
+            }
+
+            function appendMessageToLinks() {
+                var botName = document.querySelector('.js-max-bot-container').textContent;
+                var linkElements = document.querySelectorAll('[href*="//max.ru/' + botName + '"]');
+                for (var elementKey in linkElements) {
+                    if (linkElements.hasOwnProperty(elementKey)) {
+                        var element = linkElements[elementKey];
+                        element.href = replaceQueryParam(element.href, 'start', 'roistat_' + window.roistat.getVisit());
+                    }
+                }
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        };
+    })();
+</script>
+<!-- END MAX BOT INTEGRATION WITH ROISTAT -->
+<main><section><small>ROISTAT · 208347 / MAX BOT · СТАРАЯ ВЕРСИЯ</small><h1>Проверка передачи визита</h1>
+<a id="bot" href="https://max.ru/id7709973919_bot?start=site" target="_blank" rel="noopener noreferrer">Написать в MAX ↗</a>
+<p>Текущий адрес</p><code id="url"></code><p>Визит счётчика</p><code id="visit">Ожидание…</code><b id="warn"></b></section>
+<section><h2>Журнал изменений</h2><ul id="log"></ul><p>Время от начала загрузки. Для нового визита откройте страницу в новом сеансе инкогнито.</p></section></main>
+<script>
+(()=>{
+const el=id=>document.getElementById(id), bot=el('bot');
+function log(text){const row=document.createElement('li');row.textContent=Math.round(performance.now())+' мс · '+text;el('log').append(row)}
+function record(url){el('url').textContent=url;log('Ссылка → '+url);if(url.includes('roistat_null'))el('warn').textContent='Зафиксирован roistat_null'}
+record(bot.href);
+new MutationObserver(records=>records.forEach((r,i)=>record(records[i+1]?.oldValue??bot.href))).observe(bot,{attributes:true,attributeOldValue:true,attributeFilter:['href']});
+bot.addEventListener('click',()=>log('Клик → '+bot.href));
+let previous='';const timer=setInterval(()=>{const id=window.roistat?.getVisit?.();if(id!=null && String(id)!==previous){previous=String(id);el('visit').textContent=previous;log('Визит → '+previous)}},100);setTimeout(()=>clearInterval(timer),120000);
+})();
+</script></body></html>
